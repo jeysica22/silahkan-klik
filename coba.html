@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎁 Jangan Ditutup Dulu!</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#66cfff,#dff8ff);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+.container{
+
+background:white;
+
+width:90%;
+
+max-width:520px;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+}
+
+button{
+
+margin-top:20px;
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:17px;
+
+cursor:pointer;
+
+background:#2d6cdf;
+
+color:white;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.07);
+
+}
+
+.page{
+
+display:none;
+
+animation:fade .7s;
+
+}
+
+.active{
+
+display:block;
+
+}
+
+img{
+
+width:220px;
+
+margin:20px 0;
+
+border-radius:20px;
+
+}
+
+.bar{
+
+width:100%;
+
+height:20px;
+
+background:#ddd;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:20px;
+
+}
+
+.fill{
+
+height:100%;
+
+width:0;
+
+background:#2d6cdf;
+
+transition:width .2s;
+
+}
+
+h1{
+
+margin-bottom:15px;
+
+}
+
+p{
+
+margin:10px 0;
+
+line-height:1.7;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ===================== */
+/* Bubble Background */
+/* ===================== */
+
+#bubble-container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.bubble{
+    position:absolute;
+    bottom:-100px;
+    background:rgba(255,255,255,.4);
+    border-radius:50%;
+    animation:naik linear forwards;
+}
+
+@keyframes naik{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="bubble-container"></div>
+
+<div class="container">
+
+<div id="home" class="page active">
+
+<h1>👀 Halo Kak!</h1>
+
+<p>I have something for u.</p>
+
+<p><b>⚠️ Jangan dibuka kalau ga penasaran.</b></p>
+
+<button onclick="loading()">Buka Hadiah 🎁</button>
+
+</div>
+
+<div id="loading" class="page">
+
+<h2>Menghubungkan ke Server...</h2>
+
+<div class="bar">
+
+<div class="fill" id="fill"></div>
+
+</div>
+
+<p id="percent">0%</p>
+
+</div>
+
+<div id="error" class="page">
+
+<h1>❌ Error 404</h1>
+
+<p>Hadiah gagal dimuat...</p>
+
+</div>
+
+<div id="meme" class="page">
+
+<h1> hihi preng!</h1>
+
+<img src="kucingimut.jpg">
+
+<h2>🐱</h2>
+
+<p>
+
+klik lanjut ->
+
+</p>
+
+<button onclick="surat()">
+
+Lanjut ➜
+
+</button>
+
+</div>
+
+<div id="surat" class="page">
+
+<h1> 🐱 </h1>
+
+<img src="aren.jpeg">
+
+<p id="typing"></p>
+<p>
+
+
+</p>
+
+<p>
+
+
+</p>
+
+<h2>+100 Friendship </h2>
+
+<button onclick="hug()">
+
+Tos Virtual
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+document.addEventListener("visibilitychange",()=>{
+
+if(document.hidden){
+
+document.title="🥺 Balik lagi dong...";
+
+}else{
+
+document.title="😆 Nah gitu dong!";
+
+}
+
+});
+
+function show(id){
+
+document.querySelectorAll(".page").forEach(e=>e.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+
+}
+
+function loading(){
+
+show("loading");
+
+let p=0;
+
+let bar=document.getElementById("fill");
+
+let text=document.getElementById("percent");
+
+let timer=setInterval(()=>{
+
+p+=2;
+
+bar.style.width=p+"%";
+
+text.innerHTML=p+"%";
+
+if(p>=100){
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+show("error");
+
+setTimeout(()=>{
+
+confetti({
+
+particleCount:250,
+
+spread:150,
+
+origin:{y:.6}
+
+});
+
+show("meme");
+
+},1500);
+
+},500);
+
+}
+
+},40);
+
+}
+
+function surat(){
+
+confetti({
+
+particleCount:150,
+
+spread:120
+
+});
+
+show("surat");
+
+typeWriter();
+
+}
+
+function hug(){
+
+confetti({
+
+particleCount:300,
+
+spread:180
+
+});
+
+alert("Tos virtual Sent!\n\nSemoga harimu menyenangkan.");
+
+}
+//===========================
+// Bubble
+//===========================
+
+function createBubble(){
+
+    const bubble=document.createElement("div");
+
+    bubble.classList.add("bubble");
+
+    let size=Math.random()*35+15;
+
+    bubble.style.width=size+"px";
+    bubble.style.height=size+"px";
+
+    bubble.style.left=Math.random()*100+"vw";
+
+    bubble.style.animationDuration=(Math.random()*6+6)+"s";
+
+    document.getElementById("bubble-container").appendChild(bubble);
+
+    setTimeout(()=>{
+
+        bubble.remove();
+
+    },12000);
+
+}
+
+setInterval(createBubble,500);
+
+
+//===========================
+// Efek Mengetik
+//===========================
+
+const pesan=`Hallo kak 👋
+
+ini aku jejesica
+
+Aku cuma mau bilang makasii karena udah selalu baik sama aku.
+Semoga kakak selalu dikelilingi hal-hal yang baik.
+Semoga semua impian kakak bisa tercapai satu per satu.
+Kalau lagi capek jangan lupa istirahat yaa.
+
+`;
+
+function typeWriter(){
+
+    let i=0;
+
+    const target=document.getElementById("typing");
+
+    target.innerHTML="";
+
+    function ketik(){
+
+        if(i<pesan.length){
+
+            if(pesan.charAt(i)=="\n"){
+
+                target.innerHTML+="<br>";
+
+            }else{
+
+                target.innerHTML+=pesan.charAt(i);
+
+            }
+
+            i++;
+
+            setTimeout(ketik,35);
+
+        }
+
+    }
+
+    ketik();
+
+}
+</script>
+
+</body>
+
+</html>
